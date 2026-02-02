@@ -1,0 +1,1436 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Football Career Simulator</title>
+    <style type="text/css">
+        @font-face {font-family:Oswald;font-style:normal;font-weight:400;src:url(/cf-fonts/v/oswald/5.0.18/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}
+        @font-face {font-family:Oswald;font-style:normal;font-weight:400;src:url(/cf-fonts/v/oswald/5.0.18/latin-ext/wght/normal.woff2);unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}
+        @font-face {font-family:Oswald;font-style:normal;font-weight:400;src:url(/cf-fonts/v/oswald/5.0.18/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}
+        @font-face {font-family:Oswald;font-style:normal;font-weight:400;src:url(/cf-fonts/v/oswald/5.0.18/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}
+        @font-face {font-family:Oswald;font-style:normal;font-weight:400;src:url(/cf-fonts/v/oswald/5.0.18/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}
+        @font-face {font-family:Oswald;font-style:normal;font-weight:700;src:url(/cf-fonts/v/oswald/5.0.18/cyrillic/wght/normal.woff2);unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;font-display:swap;}
+        @font-face {font-family:Oswald;font-style:normal;font-weight:700;src:url(/cf-fonts/v/oswald/5.0.18/cyrillic-ext/wght/normal.woff2);unicode-range:U+0460-052F,U+1C80-1C88,U+20B4,U+2DE0-2DFF,U+A640-A69F,U+FE2E-FE2F;font-display:swap;}
+        @font-face {font-family:Oswald;font-style:normal;font-weight:700;src:url(/cf-fonts/v/oswald/5.0.18/latin/wght/normal.woff2);unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+2074,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;font-display:swap;}
+        @font-face {font-family:Oswald;font-style:normal;font-weight:700;src:url(/cf-fonts/v/oswald/5.0.18/vietnamese/wght/normal.woff2);unicode-range:U+0102-0103,U+0110-0111,U+0128-0129,U+0168-0169,U+01A0-01A1,U+01AF-01B0,U+0300-0301,U+0303-0304,U+0308-0309,U+0323,U+0329,U+1EA0-1EF9,U+20AB;font-display:swap;}
+        @font-face {font-family:Oswald;font-style:normal;font-weight:700;src:url(/cf-fonts/v/oswald/5.0.18/latin-ext/wght/normal.woff2);unicode-range:U+0100-02AF,U+0304,U+0308,U+0329,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20CF,U+2113,U+2C60-2C7F,U+A720-A7FF;font-display:swap;}
+    </style>
+    <style>
+        body { font-family: 'Oswald', sans-serif; background: #ebfaee; color: #333; margin:0; padding:20px; text-align:center; }
+        h1, h2 { color: #007bff; }
+        button { background:#28a745; color:white; border:none; padding:12px 24px; font-size:18px; cursor:pointer; margin:10px; border-radius:6px; transition:0.2s; }
+        button:hover { background:#218838; transform:scale(1.05); }
+        button:disabled { background:#ccc; cursor:not-allowed; }
+        button.retire { background:#dc3545; }
+        button.retire:hover { background:#c82333; }
+        button.restart { background:#007bff; }
+        button.restart:hover { background:#0056b3; }
+        #balance { position:fixed; top:10px; right:10px; background:#ffc107; padding:12px 16px; border-radius:8px; font-weight:bold; font-size:18px; z-index:1000; box-shadow:0 2px 8px rgba(0,0,0,0.2); }
+        #setup, #game { max-width:1200px; margin:0 auto; }
+        .modal { display:none; position:fixed; z-index:1; left:0; top:0; width:100%; height:100%; overflow:auto; background:rgba(0,0,0,0.4); padding-top:60px; }
+        .modal-content { background:#fefefe; margin:5% auto; padding:25px; border:1px solid #888; width:90%; max-width:800px; border-radius:10px; text-align:center; }
+        .close { color:#aaa; float:right; font-size:36px; font-weight:bold; cursor:pointer; }
+        .close:hover { color:#000; }
+        table { width:100%; max-width: 1400px; border-collapse:collapse; margin:20px auto; font-size:14px; }
+        th, td { border:1px solid #ddd; padding:10px; text-align:center; }
+        th { background:#007bff; color:white; }
+        .highlight-gold { background: linear-gradient(135deg, #fff9e6, #ffe8cc, #ffdb99); animation: sparkle 3s infinite; }
+        .highlight-purple { background: linear-gradient(135deg, #e0bbff, #d07fff, #c04fff); animation: sparkle 3s infinite; }
+        .highlight-red { background: linear-gradient(135deg, #ffcccc, #ff9999, #ff6666); animation: sparkle 3s infinite; }
+        @keyframes sparkle {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        .award-log { background: linear-gradient(135deg, #fff9e6, #ffe8cc, #ffdb99); animation: sparkle 3s infinite; font-weight:bold; border-left:5px solid #ffd700; color: #333; }
+        .legend-log { background: linear-gradient(135deg, #e0bbff, #d07fff, #c04fff); animation: sparkle 3s infinite; font-weight:bold; color: #fff; border-left:5px solid #800080; }
+        select, input { padding:10px; margin:8px; font-size:16px; width:260px; }
+        #event-log { height:480px; overflow-y:auto; border:1px solid #bbb; padding:16px; background:#fff; text-align:left; margin:25px 0; border-radius:10px; font-size:16px; }
+        #event-log p { margin:10px 0; padding:10px; border-radius:6px; line-height:1.4; }
+        #event-log p.life { background:#cadbfa; }
+        #event-log p.career { background:#d4edda; }
+        #event-log p.negative { background:#f8d7da; color:#721c24; }
+        label { display:block; margin:16px 0; font-size:17px; }
+        #offers button { margin:8px; font-size:16px; padding:14px 22px; }
+        #game-buttons { display:flex; justify-content:center; flex-wrap:wrap; margin-top:20px; }
+        #restart-section { margin-top:40px; text-align:center; }
+    </style>
+</head>
+<body>
+
+<div id="balance">Số dư: 500000 €</div>
+
+<div id="setup">
+    <h1>Thiết Lập Cầu Thủ Của Bạn</h1>
+    <label>Tên: <input type="text" id="name" placeholder="Ví dụ: Nguyễn Văn A"></label>
+    <label>Số áo: <input type="number" id="number" min="1" max="99" value="10"></label>
+    <label>Chân thuận: 
+        <select id="foot">
+            <option>Trái</option>
+            <option selected>Phải</option>
+            <option>Cả hai</option>
+        </select>
+    </label>
+    <label>Quốc tịch: 
+        <select id="nationality">
+            <option value="Việt Nam">Việt Nam</option>
+            <option value="Brazil">Brazil</option>
+            <option value="Argentina">Argentina</option>
+            <option value="Germany">Germany</option>
+            <option value="Spain">Spain</option>
+            <option value="England">England</option>
+            <option value="France">France</option>
+            <option value="Italy">Italy</option>
+            <option value="Netherlands">Netherlands</option>
+            <option value="Portugal">Portugal</option>
+            <option value="Belgium">Belgium</option>
+            <option value="Croatia">Croatia</option>
+            <option value="Uruguay">Uruguay</option>
+            <option value="Colombia">Colombia</option>
+            <option value="Mexico">Mexico</option>
+            <option value="USA">USA</option>
+        </select>
+    </label>
+    <label>Học viện khởi đầu: 
+        <select id="academy">
+            <option value="La Masia">La Masia – FC Barcelona</option>
+            <option value="Ajax Academy">Ajax Youth Academy</option>
+            <option value="Benfica Youth Academy">SL Benfica Youth</option>
+            <option value="Manchester United Academy">Manchester United Academy</option>
+            <option value="Bayern Munich Youth">FC Bayern Campus</option>
+            <option value="Real Madrid Castilla">Real Madrid Castilla</option>
+            <option value="Chelsea Academy">Chelsea FC Academy</option>
+            <option value="Paris Saint-Germain Academy">PSG Academy</option>
+            <option value="Học viện PVF">PVF – Học viện bóng đá Việt Nam</option>
+            <option value="HAGL – JMG Academy">Hoàng Anh Gia Lai – JMG</option>
+            <option value="Porto Academy">Porto Youth Academy</option>
+            <option value="Sporting Lisbon Academy">Sporting Lisbon Youth</option>
+            <option value="Anderlecht Academy">Anderlecht Youth</option>
+            <option value="Santos Academy">Santos FC Youth</option>
+            <option value="River Plate Academy">River Plate Youth</option>
+            <option value="Boca Juniors Academy">Boca Juniors Youth</option>
+            <option value="Schalke Academy">Schalke Youth</option>
+            <option value="Lyon Academy">Lyon Youth</option>
+            <option value="Monaco Academy">Monaco Youth</option>
+            <option value="Other / Không học viện">Không thuộc học viện nào</option>
+        </select>
+    </label>
+    <label>Vị trí chính: 
+        <select id="position">
+            <option>GK</option><option>CB</option><option>LB</option><option>RB</option>
+            <option>CDM</option><option>CM</option><option>CAM</option>
+            <option>LW</option><option>RW</option><option selected>ST</option>
+        </select>
+    </label>
+    <label>Vai trò: 
+        <select id="role"></select>
+    </label>
+    <button onclick="startGame()">BẮT ĐẦU SỰ NGHIỆP</button>
+</div>
+
+<div id="game" style="display:none;">
+    <h1 id="player-name"></h1>
+    <p id="current-status"></p>
+    <div id="event-log"></div>
+    <div id="offers"></div>
+
+    <div id="fate-choice" style="display:none; background:#fff; padding:30px; border:1px solid #999; border-radius:12px; margin:30px auto; max-width:680px; box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+        <h2>Ngã Rẽ Sự Nghiệp</h2>
+        <p id="fate-desc" style="font-size:19px; line-height:1.5;"></p>
+        <button id="fate-yes">Ok nhé</button>
+        <button id="fate-no">Thôi thôi</button>
+    </div>
+
+    <div id="coach-choice" style="display:none; background:#fff; padding:30px; border:1px solid #999; border-radius:12px; margin:30px auto; max-width:680px; box-shadow:0 4px 12px rgba(0,0,0,0.15);">
+        <h2>Yêu Cầu Từ HLV</h2>
+        <p id="coach-desc" style="font-size:19px; line-height:1.5;"></p>
+        <button id="coach-yes">Đồng ý</button>
+        <button id="coach-no">Từ chối</button>
+    </div>
+
+    <div id="game-buttons">
+        <button id="next-year">Năm Tiếp Theo →</button>
+        <button class="retire" onclick="retire()">Giải Nghệ</button>
+        <button onclick="showStats()">Thống kê sự nghiệp</button>
+    </div>
+
+    <div id="restart-section">
+        <button class="restart" onclick="restartGame()">Vẽ lại sự nghiệp</button>
+    </div>
+</div>
+
+<!-- Modal thông báo danh hiệu -->
+<div id="award-popup" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="document.getElementById('award-popup').style.display='none'">×</span>
+        <h2 id="award-title">Chúc mừng!</h2>
+        <p id="award-message" style="font-size:20px; font-weight:bold; color:#d4af37;"></p>
+    </div>
+</div>
+
+<!-- Modal thống kê -->
+<div id="stats-modal" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="document.getElementById('stats-modal').style.display='none'">×</span>
+        <h2>Thống Kê Sự Nghiệp</h2>
+        <table id="stats-table">
+            <thead>
+                <tr>
+                    <th>Tuổi</th><th>CLB</th><th>Trận</th><th>Bàn</th><th>KT</th><th>Cơ hội</th>
+                    <th>Chặn bóng</th><th>Cản phá</th><th>Vàng</th><th>Đỏ</th><th>Cúp</th><th>Ability</th><th>Awards</th>
+                </tr>
+            </thead>
+            <tbody></tbody>
+        </table>
+        <div id="stats-summary" style="margin-top:15px; font-weight:bold; font-size:17px;"></div>
+    </div>
+</div>
+
+<!-- Modal huyền thoại -->
+<div id="legend-popup" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="document.getElementById('legend-popup').style.display='none'">×</span>
+        <h2 id="legend-title">Huyền Thoại!</h2>
+        <p id="legend-message" style="font-size:20px; font-weight:bold; color:#800080;"></p>
+    </div>
+</div>
+
+<!-- Modal vinh danh treo số áo -->
+<div id="retire-jersey-popup" class="modal">
+    <div class="modal-content">
+        <span class="close" onclick="document.getElementById('retire-jersey-popup').style.display='none'">×</span>
+        <h2 id="retire-jersey-title">Vinh Danh!</h2>
+        <p id="retire-jersey-message" style="font-size:20px; font-weight:bold; color:#ff0000;"></p>
+    </div>
+</div>
+
+<script>
+// ==================== BIẾN TOÀN CỤC ====================
+let player = {};
+let age = 16;
+let club = '';
+let balance = 500000;
+let salary = 0;
+let contractYearsLeft = 0;
+let expenses = 100000;
+let stats = [];
+let traits = [];
+let achievedAwards = new Set();
+let isRetired = false;
+let banned = false;
+let banYearsLeft = 0;
+let clubYears = {};
+let clubTrophies = {};
+let legends = new Set();
+let retiredJerseys = new Set();
+let currentStreak = 0;
+let previousClub = '';
+let fanSupport = 50;
+
+// Mapping học viện → đội chủ quản
+const academyToClub = {
+    "La Masia": "Barcelona",
+    "Ajax Academy": "Ajax",
+    "Benfica Youth Academy": "Benfica",
+    "Manchester United Academy": "Manchester United",
+    "Bayern Munich Youth": "Bayern Munich",
+    "Real Madrid Castilla": "Real Madrid",
+    "Chelsea Academy": "Chelsea",
+    "Paris Saint-Germain Academy": "Paris Saint-Germain",
+    "Học viện PVF": "PVF CAND",
+    "HAGL – JMG Academy": "Hoàng Anh Gia Lai",
+    "Porto Academy": "Porto",
+    "Sporting Lisbon Academy": "Sporting Lisbon",
+    "Anderlecht Academy": "Anderlecht",
+    "Santos Academy": "Santos",
+    "River Plate Academy": "River Plate",
+    "Boca Juniors Academy": "Boca Juniors",
+    "Schalke Academy": "Schalke",
+    "Lyon Academy": "Lyon",
+    "Monaco Academy": "Monaco"
+};
+
+// CLB tiers
+const tier1Clubs = ['Real Madrid', 'Barcelona', 'Manchester United', 'Manchester City', 'Liverpool',
+    'Bayern Munich', 'Paris Saint-Germain', 'Juventus', 'Chelsea', 'Arsenal',
+    'AC Milan', 'Inter Milan', 'Borussia Dortmund', 'Atletico Madrid', 'Tottenham Hotspur', 'Al-Hilal', 'Al-Nassr',
+    'Napoli', 'RB Leipzig', 'Porto', 'Benfica', 'Ajax', 'Sevilla', 'Villarreal'];
+const tier2Clubs = [
+    'AS Roma', 'Lazio', 'Fiorentina', 'West Ham United', 'Brighton', 'Newcastle United', 'Aston Villa', 'PSV Eindhoven', 'Feyenoord', 'Al-Ahli', 'Al-Ittihad',
+    'Everton', 'Crystal Palace', 'Bournemouth', 'Fulham', 'Wolverhampton', 'Brentford', 'Leicester City', 'Nottingham Forest'];
+const tier3Clubs = [
+    'Anderlecht', 'Club Brugge', 'Celtic', 'Rangers', 'Shakhtar Donetsk', 'Dynamo Kyiv',
+    'Red Star Belgrade', 'Galatasaray', 'Fenerbahce', 'Besiktas', 'Dinamo Zagreb',
+    'Slavia Prague', 'Sparta Prague', 'PAOK', 'Olympiacos', 'Al-Qadsiah', 'Southampton', 'Ipswich Town', 'Lille', 'Monaco', 'Lyon', 'Marseille'];
+const vietnamClubs = [
+    'Hà Nội FC', 'Công An Hà Nội', 'Viettel FC', 'Becamex Bình Dương',
+    'Hoàng Anh Gia Lai', 'SHB Đà Nẵng', 'Thanh Hóa FC', 'Nam Định FC',
+    'Quảng Nam FC', 'TP.HCM FC', 'Sông Lam Nghệ An', 'Hồng Lĩnh Hà Tĩnh', 'Hải Phòng FC', 'Bình Định FC'];
+
+// Mapping CLB → quốc gia
+const clubToCountry = {
+    'Hà Nội FC': 'Việt Nam',
+    'Công An Hà Nội': 'Việt Nam',
+    'Viettel FC': 'Việt Nam',
+    'Becamex Bình Dương': 'Việt Nam',
+    'Hoàng Anh Gia Lai': 'Việt Nam',
+    'SHB Đà Nẵng': 'Việt Nam',
+    'Thanh Hóa FC': 'Việt Nam',
+    'Nam Định FC': 'Việt Nam',
+    'Quảng Nam FC': 'Việt Nam',
+    'TP.HCM FC': 'Việt Nam',
+    'Sông Lam Nghệ An': 'Việt Nam',
+    'Hồng Lĩnh Hà Tĩnh': 'Việt Nam',
+    'Hải Phòng FC': 'Việt Nam',
+    'Bình Định FC': 'Việt Nam',
+    'Real Madrid': 'Spain',
+    'Barcelona': 'Spain',
+    'Manchester United': 'England',
+    'Manchester City': 'England',
+    'Liverpool': 'England',
+    'Bayern Munich': 'Germany',
+    'Paris Saint-Germain': 'France',
+    'Juventus': 'Italy',
+    'Chelsea': 'England',
+    'Arsenal': 'England',
+    'AC Milan': 'Italy',
+    'Inter Milan': 'Italy',
+    'Borussia Dortmund': 'Germany',
+    'Atletico Madrid': 'Spain',
+    'Tottenham Hotspur': 'England',
+    'Al-Hilal': 'Saudi Arabia',
+    'Al-Nassr': 'Saudi Arabia',
+    'Napoli': 'Italy',
+    'RB Leipzig': 'Germany',
+    'Porto': 'Portugal',
+    'Benfica': 'Portugal',
+    'Ajax': 'Netherlands',
+    'Sevilla': 'Spain',
+    'Villarreal': 'Spain',
+};
+
+let allClubs = [...tier1Clubs, ...tier2Clubs, ...tier3Clubs, ...vietnamClubs];
+
+// ==================== EVENT & FATE CHOICES ====================
+const events = [
+    {type: 'life', desc: 'Bạn nhận được một khoản thưởng từ nhà tài trợ nhỏ, tăng số dư tài khoản!', effect: (p) => balance += 10000},
+    {type: 'career', desc: 'Chấn thương nhẹ khiến bạn nghỉ thi đấu vài trận, giảm năng lực.', effect: (p) => p.ability -= 5},
+    {type: 'life', desc: 'Sự kiện gia đình làm tăng chi phí sinh hoạt của bạn.', effect: (p) => expenses += 20000},
+    {type: 'career', desc: 'Phong độ xuất sắc! Năng lực tăng lên đáng kể.', effect: (p) => p.ability += 3},
+    {type: 'life', desc: 'Bạn trúng xổ số nhỏ, nhận thêm tiền!', effect: (p) => balance += 5000},
+    {type: 'career', desc: 'Đội bóng thăng hạng, lương tăng theo.', effect: (p) => salary += 500},
+    {type: 'life', desc: 'Xe hỏng, phải chi thêm tiền sửa chữa.', effect: (p) => balance -= 30000},
+    {type: 'career', desc: 'Ghi hat-trick trong trận quan trọng, danh tiếng tăng!', effect: (p) => p.ability += 2},
+    {type: 'life', desc: 'Đầu tư thông minh, kiếm lời lớn.', effect: (p) => balance += 8000},
+    {type: 'career', desc: 'Nhận thẻ đỏ, bị treo giò vài trận.', effect: (p) => p.ability -= 2},
+    {type: 'life', desc: 'Kỳ nghỉ thư giãn giúp giảm stress, nhưng tốn kém.', effect: (p) => balance -= 40000},
+    {type: 'career', desc: 'Tham gia đội tuyển quốc gia lần đầu, kinh nghiệm tăng.', effect: (p) => p.ability += 4},
+    {type: 'life', desc: 'Mua nhà mới, chi phí lớn nhưng ổn định lâu dài.', effect: (p) => {expenses += 50000; balance -= 200000;}},
+    {type: 'career', desc: 'Phong độ sa sút do mệt mỏi, cần nghỉ ngơi.', effect: (p) => p.ability -= 3},
+    {type: 'life', desc: 'Nhận quà từ fan, tăng động lực.', effect: (p) => balance += 2000},
+    {type: 'career', desc: 'Giành cúp quốc nội, thưởng lớn từ CLB.', effect: (p) => balance += 15000},
+    {type: 'life', desc: 'Vấn đề sức khỏe gia đình, chi phí y tế tăng.', effect: (p) => balance -= 60000},
+    {type: 'career', desc: 'Kiến tạo quyết định trong trận chung kết.', effect: (p) => p.ability += 5},
+    {type: 'life', desc: 'Tham gia sự kiện từ thiện, hình ảnh tốt hơn nhưng tốn thời gian.', effect: (p) => p.ability += 1},
+    {type: 'career', desc: 'Chuyển nhượng thất bại, ở lại CLB cũ.', effect: (p) => salary -= 200},
+    {type: 'life', desc: 'Kết hôn, chi phí đám cưới lớn.', effect: (p) => balance -= 100000},
+    {type: 'career', desc: 'Được bầu làm đội trưởng, trách nhiệm tăng.', effect: (p) => p.ability += 2},
+    {type: 'life', desc: 'Du lịch mùa hè, thư giãn nhưng tốn kém.', effect: (p) => balance -= 5000},
+    {type: 'career', desc: 'Tham gia khóa huấn luyện đặc biệt, kỹ năng cải thiện.', effect: (p) => p.ability += 3},
+    {type: 'life', desc: 'Mua xe mới, tăng chi phí bảo dưỡng.', effect: (p) => expenses += 10000},
+    {type: 'career', desc: 'Bị chỉ trích từ truyền thông, ảnh hưởng tinh thần.', effect: (p) => p.ability -= 1},
+    {type: 'life', desc: 'Nhận hợp đồng quảng cáo nhỏ.', effect: (p) => balance += 7000},
+    {type: 'career', desc: 'Chiến thắng derby, fan yêu mến hơn.', effect: (p) => p.ability += 2},
+    {type: 'life', desc: 'Vấn đề tài chính cá nhân, vay nợ.', effect: (p) => balance -= 8000},
+    {type: 'career', desc: 'Ghi bàn từ chấm phạt đền quyết định.', effect: (p) => p.ability += 1},
+    {type: 'life', desc: 'Sinh con, hạnh phúc nhưng chi phí tăng.', effect: (p) => expenses += 30000},
+    {type: 'career', desc: 'Tham gia Champions League, kinh nghiệm quốc tế.', effect: (p) => p.ability += 4},
+    {type: 'life', desc: 'Tai nạn nhỏ, chi phí y tế.', effect: (p) => balance -= 4000},
+    {type: 'career', desc: 'Bị thay ra giữa trận, tự ái.', effect: (p) => p.ability -= 1},
+    {type: 'life', desc: 'Đầu tư cổ phiếu thành công.', effect: (p) => balance += 12000},
+    {type: 'career', desc: 'Phong độ đỉnh cao mùa này.', effect: (p) => p.ability += 5},
+    {type: 'life', desc: 'Chuyển nhà, chi phí di chuyển.', effect: (p) => balance -= 3000},
+    {type: 'career', desc: 'Nhận giải cầu thủ xuất sắc tháng.', effect: (p) => balance += 5000},
+    {type: 'life', desc: 'Bạn bè mượn tiền, khó đòi.', effect: (p) => balance -= 2000},
+    {type: 'career', desc: 'Chấn thương nặng, nghỉ dài hạn.', effect: (p) => p.ability -= 7},
+    {type: 'life', desc: 'Tham gia khóa học ngoại ngữ.', effect: (p) => expenses += 10000},
+    {type: 'career', desc: 'Trở lại sau chấn thương mạnh mẽ hơn.', effect: (p) => p.ability += 3},
+    {type: 'life', desc: 'Mua quần áo thể thao mới.', effect: (p) => balance -= 1000},
+    {type: 'career', desc: 'Hợp đồng mới với lương cao hơn.', effect: (p) => salary += 1000},
+    {type: 'life', desc: 'Tiệc tùng quá đà, phạt từ CLB.', effect: (p) => balance -= 3000},
+    {type: 'life', desc: 'Hỗ trợ cộng đồng, hình ảnh tốt.', effect: (p) => p.ability += 1},
+    {type: 'career', desc: 'Thất bại ở cúp, đội bị loại sớm.', effect: (p) => p.ability -= 2},
+    {type: 'life', desc: 'Nhận di sản từ gia đình.', effect: (p) => balance += 20000},
+    {type: 'career', desc: 'Phong độ ổn định suốt mùa.', effect: (p) => p.ability += 1},
+];
+
+// ==================== LỰA CHỌN ĐỊNH MỆNH ====================
+const fateChoices = [
+    {desc: 'Ký hợp đồng quảng cáo an toàn, nhận tiền nhanh.', risk:0, reward:120000, penalty:0, type:'positive'},
+    {desc: 'Tham gia sự kiện từ thiện lớn, hình ảnh tốt hơn.', risk:0, reward:1, penalty:0, type:'positive'},
+    {desc: 'Đầu tư an toàn vào quỹ tiết kiệm, lãi suất ổn định.', risk:0, reward:100000, penalty:0, type:'positive'},
+    {desc: 'Tập luyện thêm với HLV cá nhân, cải thiện kỹ năng.', risk:0, reward:8, penalty:0, type:'positive'},
+    {desc: 'Nhận quà tài trợ từ fan, tăng động lực thi đấu.', risk:0, reward:60000, penalty:0, type:'positive'},
+    {desc: 'Ký hợp đồng tài trợ giày thể thao, thu nhập ổn định.', risk:0, reward:150000, penalty:0, type:'positive'},
+    {desc: 'Tham gia lớp học dinh dưỡng, tăng sức bền nhẹ.', risk:0, reward:5, penalty:0, type:'positive'},
+    {desc: 'Nhận hỗ trợ từ CLB, cải thiện thiết bị tập luyện.', risk:0, reward:40000, penalty:0, type:'positive'},
+    {desc: 'Mua biệt thự sang trọng, chi phí cực lớn.', penalty:-8000000, type:'negative'},
+    {desc: 'Mua siêu xe Ferrari, chi phí bảo dưỡng và trả góp khổng lồ.', penalty:-3000000, type:'negative'},
+    {desc: 'Kết hôn hoành tráng với tiệc xa hoa, chi phí khủng.', penalty:-4000000, type:'negative'},
+    {desc: 'Sinh con, chi phí nuôi dạy tăng vọt.', penalty:-8000000, type:'negative'},
+    {desc: 'Ly hôn, phí pháp lý và chia tài sản cực lớn.', penalty:-8000000, type:'negative'},
+    {desc: 'Mua du thuyền sang trọng, chi phí bảo trì khủng.', penalty:-8000000, type:'negative'},
+    {desc: 'Mua nhà nghỉ dưỡng ở nước ngoài, chi phí cực lớn.', penalty:-5000000, type:'negative'},
+    {desc: 'Tổ chức tiệc sinh nhật xa hoa, chi phí lớn.', penalty:-2000000, type:'negative'},
+    {desc: 'Mua đồng hồ Rolex đắt tiền, chi phí lớn.', penalty:-2000000, type:'negative'},
+    {desc: 'Mua trang sức kim cương, chi phí khủng.', penalty:-2000000, type:'negative'},
+    {desc: 'Dùng doping để tăng sức mạnh, rủi ro bị phát hiện và cấm thi đấu 4-6 năm hoặc tù?', risk:0.92, reward:30, penalty:-120, severe:true, type:'negative'},
+    {desc: 'Tham gia cá độ bóng đá cực lớn, nếu thắng thì giàu khủng, nếu thua thì phá sản và tù?', risk:0.82, reward:20000000, penalty:-18000000, severe:true, type:'negative'},
+    {desc: 'Đầu tư bất động sản khổng lồ, rủi ro thị trường sụp đổ?', risk:0.78, reward:15000000, penalty:-12000000, type:'negative'},
+    {desc: 'Tham gia đánh bạc casino, rủi ro cao, nếu thua thì mất trắng?', risk:0.85, reward:25000000, penalty:-20000000, type:'negative'},
+    {desc: 'Tham gia cờ bạc trực tuyến lớn, rủi ro nghiện và mất tiền khủng?', risk:0.80, reward:15000000, penalty:-18000000, type:'negative'},
+    {desc: 'Rửa tiền, rủi ro bị lộ và tù?', risk:0.75, reward:80000000, penalty:-100000000, severe:true, type:'negative'},
+    {desc: 'Tham gia tiệc ma túy với người nổi tiếng, rủi ro bị bắt và cấm thi đấu 5-8 năm?', risk:0.90, reward:6000000, penalty:-15000000, severe:true, type:'negative'},
+    {desc: 'Tham gia đường dây ma túy, rủi ro bị bắt và cấm thi đấu vĩnh viễn?', risk:0.96, reward:50000000, penalty:-40000000, severe:true, type:'negative'},
+    {desc: 'Quảng cáo hàng giả, rủi ro bị bắt và tù?', risk:0.92, reward:10000000, penalty:-15000000, severe:true, type:'negative'},
+    {desc: 'Khởi xướng dự án ma, rủi ro mất trắng và pháp lý?', risk:0.88, reward:4000000, penalty:-20000000, severe:true, type:'negative'},
+    {desc: 'Đầu tư vào cổ phiếu công nghệ rủi ro cao, lãi lớn hoặc lỗ nặng?', risk:0.82, reward:18000000, penalty:-14000000, type:'negative'},
+    {desc: 'Tham gia đầu tư tiền ảo, rủi ro sụp đổ thị trường?', risk:0.85, reward:30000000, penalty:-25000000, type:'negative'},
+    {desc: 'Mở công ty startup, có thể thành công lớn hoặc phá sản?', risk:0.80, reward:20000000, penalty:-16000000, type:'negative'},
+    {desc: 'Tham gia buôn lậu hàng hóa, rủi ro bị bắt và tù?', risk:0.90, reward:40000000, penalty:-30000000, severe:true, type:'negative'},
+    {desc: 'Đầu tư vào dự án bất động sản ở nước ngoài, rủi ro chính trị?', risk:0.78, reward:12000000, penalty:-10000000, type:'negative'},
+    {desc: 'Tham gia cá cược thể thao bất hợp pháp, rủi ro pháp lý?', risk:0.88, reward:15000000, penalty:-12000000, severe:true, type:'negative'},
+    {desc: 'Sử dụng chất kích thích để tăng hiệu suất, rủi ro sức khỏe và cấm thi đấu?', risk:0.92, reward:25, penalty:-100, severe:true, type:'negative'},
+    {desc: 'Tham gia đường dây cá độ quốc tế, rủi ro bị lộ?', risk:0.85, reward:25000000, penalty:-20000000, severe:true, type:'negative'},
+    {desc: 'Đầu tư vào quỹ mạo hiểm, rủi ro mất vốn?', risk:0.80, reward:22000000, penalty:-18000000, type:'negative'},
+    {desc: 'Tham gia tiệc tùng với chất cấm, rủi ro scandal và cấm thi đấu?', risk:0.90, reward:5000000, penalty:-12000000, severe:true, type:'negative'}
+];
+
+const famousPlayers = [
+    'Lionel Messi', 'Cristiano Ronaldo', 'Nicolas Jackson', 'Kylian Mbappé', 'Mohamed Salah',
+    'Kevin De Bruyne', 'Virgil van Dijk', 'Robert Lewandowski', 'Bruno Fernandes', 'Jesse Lingard',
+    'Fred', 'Timo Werner', 'Công Phượng', 'Endrick', 'Ibrahimmovic'
+];
+
+const interviewQuotes = [
+    'Tôi đã nghe tên cậu ta bao giờ đâu...',
+    'Anh biết bộ phim Người bất tử không?',
+    'Thằng còi mặt quắt tai dơi, tranh pen chân sáo cuộc chơi lụi tàn...',
+    'Nếu cậu ta sinh cùng thời với tôi thì có lẽ, giờ cậu ấy đã bằng tuổi tôi rồi',
+    'Anh tôi liêm khiết ngời ngời, ai ngờ Si tạ được đời ưu tiên...',
+    'CLB đã phản bội tôi...',
+    'Những kẻ chê bai tôi không biết gì về bóng đá...',
+    'Quả bóng vàng đã không còn uy tín...',
+    'Freedom...',
+    'Vãi lồng. Bỏ 75tr bảng mua trung vệ. Đ biết nói gì luôn. ',
+    'Thần tượng của tôi là Sir Bobby Chalton',
+    'Cỏ cao quá! Pen cho CR7!',
+    'Stay humble, eh',
+    'Vị trí tốt nhất của cậu ta là ngoài hành lang sân vận động',
+    'Anh biết, nhưng như thế là quá ít',
+    'Huấn luyện viên bảo tôi đảo cánh và ghi bàn, làm tôi phải chạy vội từ bếp ra vì khách đang đợi...',
+    'Alo, Vũ hả em...',
+    'Đế vương phải có long ngai, mấy con gà biết gì!',
+    'Giải Lạc đà hay hơn giải Pháp!',
+    'Khát quá, xin cốc rau má...'
+];
+
+// ==================== BONUS CHO CÁC ROLE ====================
+const roleBonuses = {
+    GK: {
+        'Goalkeeper': {saves: 1.2, blocks: 1.0, goals: 0.5, assists: 0.5, yellow: 0.8, red: 0.5},
+        'Sweeper Keeper': {saves: 1.0, blocks: 1.2, goals: 0.8, assists: 1.1, yellow: 1.2, red: 1.0}
+    },
+    CB: {
+        'Central Defender / No-Nonsense Centre-back': {tackles: 1.3, blocks: 1.3, goals: 0.8, assists: 0.8, yellow: 1.1, red: 1.0},
+        'Ball Playing Defender': {tackles: 1.1, blocks: 1.1, goals: 0.9, assists: 1.2, yellow: 0.9, red: 0.8},
+        'Stopper': {tackles: 1.4, blocks: 1.2, goals: 0.7, assists: 0.7, yellow: 1.3, red: 1.2},
+        'Cover Defender': {tackles: 1.2, blocks: 1.4, goals: 0.8, assists: 0.8, yellow: 0.8, red: 0.7},
+        'Libero': {tackles: 1.0, blocks: 1.0, goals: 1.0, assists: 1.3, yellow: 1.1, red: 1.0}
+    },
+    LB: {
+        'Full-back (Defend)': {tackles: 1.3, blocks: 1.2, assists: 0.8, goals: 0.7, yellow: 0.9, red: 0.8},
+        'Wing-back': {tackles: 1.1, blocks: 1.0, assists: 1.2, goals: 0.9, yellow: 1.1, red: 1.0},
+        'Complete Wing-back': {tackles: 1.2, blocks: 1.1, assists: 1.3, goals: 1.0, yellow: 1.2, red: 1.1},
+        'Inverted Wing-back / Inverted Full-back': {tackles: 1.1, blocks: 1.0, assists: 1.2, goals: 1.1, yellow: 1.0, red: 0.9},
+        'No-Nonsense Full-back': {tackles: 1.4, blocks: 1.3, assists: 0.7, goals: 0.6, yellow: 1.3, red: 1.2}
+    },
+    RB: {
+        'Full-back (Defend)': {tackles: 1.3, blocks: 1.2, assists: 0.8, goals: 0.7, yellow: 0.9, red: 0.8},
+        'Wing-back': {tackles: 1.1, blocks: 1.0, assists: 1.2, goals: 0.9, yellow: 1.1, red: 1.0},
+        'Complete Wing-back': {tackles: 1.2, blocks: 1.1, assists: 1.3, goals: 1.0, yellow: 1.2, red: 1.1},
+        'Inverted Wing-back / Inverted Full-back': {tackles: 1.1, blocks: 1.0, assists: 1.2, goals: 1.1, yellow: 1.0, red: 0.9},
+        'No-Nonsense Full-back': {tackles: 1.4, blocks: 1.3, assists: 0.7, goals: 0.6, yellow: 1.3, red: 1.2}
+    },
+    CDM: {
+        'Defensive Midfielder / Anchor': {tackles: 1.4, blocks: 1.3, assists: 0.8, goals: 0.7, yellow: 0.9, red: 0.8},
+        'Ball Winning Midfielder': {tackles: 1.5, blocks: 1.2, assists: 0.7, goals: 0.6, yellow: 1.3, red: 1.2},
+        'Deep Lying Playmaker (Defend)': {tackles: 1.1, blocks: 1.1, assists: 1.3, goals: 0.9, yellow: 0.8, red: 0.7},
+        'Half Back': {tackles: 1.3, blocks: 1.4, assists: 0.8, goals: 0.8, yellow: 1.0, red: 0.9},
+        'Regista': {tackles: 1.0, blocks: 1.0, assists: 1.4, goals: 1.0, yellow: 1.1, red: 1.0}
+    },
+    CM: {
+        'Central Midfielder (Balanced)': {tackles: 1.1, blocks: 1.1, assists: 1.1, goals: 1.0, yellow: 1.0, red: 1.0},
+        'Box-to-Box Midfielder': {tackles: 1.2, blocks: 1.0, assists: 1.2, goals: 1.2, yellow: 1.2, red: 1.1},
+        'Ball Winning Midfielder (Support)': {tackles: 1.4, blocks: 1.2, assists: 0.9, goals: 0.8, yellow: 1.3, red: 1.2},
+        'Deep Lying Playmaker (Support)': {tackles: 1.0, blocks: 1.0, assists: 1.3, goals: 0.9, yellow: 0.8, red: 0.7},
+        'Carrilero': {tackles: 1.2, blocks: 1.1, assists: 1.1, goals: 1.0, yellow: 1.0, red: 0.9},
+        'Mezzala': {tackles: 1.0, blocks: 0.9, assists: 1.2, goals: 1.3, yellow: 1.1, red: 1.0}
+    },
+    CAM: {
+        'Advanced Playmaker': {assists: 1.4, chances: 1.4, goals: 1.1, tackles: 0.8, yellow: 1.1, red: 1.0},
+        'Attacking Midfielder': {goals: 1.3, assists: 1.2, chances: 1.3, tackles: 0.9, yellow: 1.2, red: 1.1},
+        'Trequartista': {assists: 1.3, chances: 1.3, goals: 1.2, tackles: 0.7, yellow: 1.0, red: 0.9},
+        'Enganche': {assists: 1.5, chances: 1.2, goals: 1.0, tackles: 0.8, yellow: 0.9, red: 0.8},
+        'Shadow Striker': {goals: 1.4, chances: 1.3, assists: 1.0, tackles: 0.9, yellow: 1.2, red: 1.1}
+    },
+    LW: {
+        'Winger': {assists: 1.2, chances: 1.2, goals: 1.1, tackles: 0.9, yellow: 1.1, red: 1.0},
+        'Inverted Winger': {goals: 1.3, assists: 1.1, chances: 1.3, tackles: 0.8, yellow: 1.2, red: 1.1},
+        'Inside Forward': {goals: 1.4, assists: 1.0, chances: 1.2, tackles: 0.7, yellow: 1.3, red: 1.2},
+        'Wide Playmaker': {assists: 1.4, chances: 1.4, goals: 1.0, tackles: 0.9, yellow: 1.0, red: 0.9},
+        'Defensive Winger': {tackles: 1.2, blocks: 1.1, assists: 1.0, goals: 0.9, yellow: 0.9, red: 0.8}
+    },
+    RW: {
+        'Winger': {assists: 1.2, chances: 1.2, goals: 1.1, tackles: 0.9, yellow: 1.1, red: 1.0},
+        'Inverted Winger': {goals: 1.3, assists: 1.1, chances: 1.3, tackles: 0.8, yellow: 1.2, red: 1.1},
+        'Inside Forward': {goals: 1.4, assists: 1.0, chances: 1.2, tackles: 0.7, yellow: 1.3, red: 1.2},
+        'Wide Playmaker': {assists: 1.4, chances: 1.4, goals: 1.0, tackles: 0.9, yellow: 1.0, red: 0.9},
+        'Defensive Winger': {tackles: 1.2, blocks: 1.1, assists: 1.0, goals: 0.9, yellow: 0.9, red: 0.8}
+    },
+    ST: {
+        'Advanced Forward': {goals: 1.4, chances: 1.3, assists: 1.0, tackles: 0.8, yellow: 1.2, red: 1.1},
+        'Poacher': {goals: 1.5, chances: 1.2, assists: 0.8, tackles: 0.7, yellow: 1.0, red: 0.9},
+        'Complete Forward': {goals: 1.3, assists: 1.2, chances: 1.3, tackles: 0.9, yellow: 1.1, red: 1.0},
+        'Target Forward / Target Man': {goals: 1.2, assists: 1.1, chances: 1.1, tackles: 1.0, yellow: 1.3, red: 1.2},
+        'False 9': {assists: 1.4, chances: 1.4, goals: 1.1, tackles: 0.8, yellow: 1.0, red: 0.9},
+        'Pressing Forward': {tackles: 1.2, blocks: 1.1, goals: 1.1, assists: 1.0, yellow: 1.3, red: 1.2},
+        'Deep Lying Forward': {assists: 1.3, chances: 1.2, goals: 1.0, tackles: 0.9, yellow: 0.9, red: 0.8}
+    }
+};
+
+// ==================== HÀM ====================
+function formatEuro(n) {
+    return n.toLocaleString('vi-VN', {minimumFractionDigits:0}) + ' €';
+}
+
+function startGame() {
+    player = {
+        name: document.getElementById('name').value.trim() || 'Cầu Thủ',
+        number: document.getElementById('number').value || 10,
+        foot: document.getElementById('foot').value,
+        nationality: document.getElementById('nationality').value,
+        position: document.getElementById('position').value,
+        role: document.getElementById('role').value,
+        ability: 60
+    };
+
+    age = 16;
+    club = document.getElementById('academy').value;
+    contractYearsLeft = 3;
+    clubYears = {};
+    clubTrophies = {};
+    legends = new Set();
+    retiredJerseys = new Set();
+    currentStreak = 0;
+    previousClub = club;
+    fanSupport = 50;
+
+    adjustAbilityByRole();
+
+    if (Math.random() < 0.08) addRandomTrait();
+
+    document.getElementById('setup').style.display = 'none';
+    document.getElementById('game').style.display = 'block';
+
+    document.getElementById('player-name').innerText = `Sự Nghiệp Của ${player.name}`;
+    logEvent(`Bắt đầu sự nghiệp tại ${club} – Tuổi ${age}`, 'career');
+    updateStatus();
+}
+
+function restartGame() {
+    player = {};
+    age = 16;
+    club = '';
+    balance = 500000;
+    salary = 0;
+    contractYearsLeft = 0;
+    expenses = 100000;
+    stats = [];
+    traits = [];
+    achievedAwards = new Set();
+    isRetired = false;
+    banned = false;
+    banYearsLeft = 0;
+    clubYears = {};
+    clubTrophies = {};
+    legends = new Set();
+    retiredJerseys = new Set();
+    currentStreak = 0;
+    previousClub = '';
+    fanSupport = 50;
+    document.getElementById('next-year').disabled = false;
+    document.querySelector('.retire').disabled = false;
+
+    document.getElementById('game').style.display = 'none';
+    document.getElementById('setup').style.display = 'block';
+    document.getElementById('event-log').innerHTML = '';
+    document.getElementById('offers').innerHTML = '';
+    document.getElementById('balance').innerText = `Số dư: 0 €`;
+}
+
+function adjustAbilityByRole() {
+    const bonuses = roleBonuses[player.position] ? roleBonuses[player.position][player.role] : {};
+    if (bonuses.goals > 1.2 || bonuses.assists > 1.2 || bonuses.chances > 1.2) player.ability += 3;
+    else if (bonuses.tackles > 1.2 || bonuses.blocks > 1.2 || bonuses.saves > 1.2) player.ability += 2;
+    else player.ability += 1;
+    if (bonuses.yellow > 1.2 || bonuses.red > 1.2) player.ability -= 1;
+}
+
+function updateStatus() {
+    let txt = `Tuổi: ${age} • Vị trí: ${player.position} • CLB: ${club}`;
+    if (contractYearsLeft > 0) txt += ` • HĐ còn: ${contractYearsLeft} năm`;
+    if (banYearsLeft > 0) txt += ` • Cấm thi đấu/tù còn: ${banYearsLeft} năm`;
+    txt += ` • Fan Support: ${fanSupport}%`;
+    txt += `<br>Lương: ${formatEuro(salary)}/tuần • Ability: ${player.ability.toFixed(0)}`;
+    document.getElementById('current-status').innerHTML = txt;
+    document.getElementById('balance').innerText = `Số dư: ${formatEuro(Math.round(balance))}`;
+}
+
+function logEvent(msg, cls = 'life') {
+    const log = document.getElementById('event-log');
+    const p = document.createElement('p');
+    p.textContent = `[Tuổi ${age}] ${msg}`;
+    p.className = cls;
+    if (cls === 'award') p.classList.add('award-log');
+    if (cls === 'legend') p.classList.add('legend-log');
+    log.appendChild(p);
+    log.scrollTop = log.scrollHeight;
+}
+
+function showAwardPopup(title, message) {
+    document.getElementById('award-title').textContent = title;
+    document.getElementById('award-message').textContent = message;
+    document.getElementById('award-popup').style.display = 'block';
+    const modalContent = document.querySelector('#award-popup .modal-content');
+    modalContent.style.background = 'linear-gradient(135deg, #fff9e6, #ffe8cc, #ffdb99)';
+    modalContent.style.animation = 'sparkle 3s infinite';
+}
+
+function showLegendPopup(title, message) {
+    document.getElementById('legend-title').textContent = title;
+    document.getElementById('legend-message').textContent = message;
+    document.getElementById('legend-popup').style.display = 'block';
+    const modalContent = document.querySelector('#legend-popup .modal-content');
+    modalContent.style.background = 'linear-gradient(135deg, #e0bbff, #d07fff, #c04fff)';
+    modalContent.style.animation = 'sparkle 3s infinite';
+}
+
+function showRetireJerseyPopup(title, message) {
+    document.getElementById('retire-jersey-title').textContent = title;
+    document.getElementById('retire-jersey-message').textContent = message;
+    document.getElementById('retire-jersey-popup').style.display = 'block';
+    const modalContent = document.querySelector('#retire-jersey-popup .modal-content');
+    modalContent.style.background = 'linear-gradient(135deg, #ffcccc, #ff9999, #ff6666)';
+    modalContent.style.animation = 'sparkle 3s infinite';
+}
+
+function retire() {
+    isRetired = true;
+    logEvent('Bạn đã giải nghệ sau một sự nghiệp dài!', 'career');
+    document.getElementById('next-year').disabled = true;
+    document.querySelector('.retire').disabled = true;
+
+    let total = {matches:0, goals:0, assists:0, chances:0, tackles:0, blocks:0, saves:0, yellow:0, red:0, trophies:0};
+    let totalGoals = 0, totalAssists = 0, totalSaves = 0, totalTrophies = 0;
+    let allAwards = new Set();
+    stats.forEach(s => {
+        totalGoals += s.goals || 0;
+        totalAssists += s.assists || 0;
+        totalSaves += s.saves || 0;
+        totalTrophies += s.trophies || 0;
+        s.awards.forEach(a => allAwards.add(a));
+    });
+
+    let summary = `Tổng kết sự nghiệp: `;
+    if (player.position === 'GK') {
+        summary += `Số cản phá: ${totalSaves}. `;
+    } else {
+        summary += `Số bàn thắng: ${totalGoals}, Kiến tạo: ${totalAssists}. `;
+    }
+    summary += `Danh hiệu tập thể: ${totalTrophies}. `;
+    summary += `Danh hiệu cá nhân: ${Array.from(allAwards).join(', ') || 'Không có'}. `;
+
+    let careerScore = totalGoals + totalAssists + totalTrophies * 10 + allAwards.size * 5 + (player.position === 'GK' ? totalSaves / 10 : 0);
+    let comment;
+    let hadBan = banned || banYearsLeft > 0 || stats.some(s => s.club.includes('(bị cấm)'));
+    if (hadBan) careerScore *= 0.5;
+
+    if (careerScore > 500) {
+        comment = hadBan ? 'Fan hâm mộ: "Sự nghiệp của bạn bị vấy bẩn bởi scandal, nhưng vẫn có những khoảnh khắc đáng nhớ." Chúc bạn hạnh phúc sau giải nghệ!' : 'Fan hâm mộ: "Bạn là huyền thoại bất diệt!" Chúc mừng sự nghiệp vĩ đại!';
+    } else if (careerScore > 400) {
+        comment = hadBan ? 'Fan hâm mộ: "Bạn từng có tiềm năng, nhưng scandal đã hủy hoại mọi thứ." Hy vọng bạn tìm được việc khác!' : 'Fan hâm mộ: "Sự nghiệp xuất sắc, bạn sẽ được nhớ mãi!" Chúc mừng!';
+    } else if (careerScore > 300) {
+        comment = hadBan ? 'Fan hâm mộ: "Thật thất vọng với scandal, sự nghiệp lẽ ra tốt hơn."' : 'Fan hâm mộ: "Một sự nghiệp vững chắc và đáng tự hào!"';
+    } else if (careerScore > 200) {
+        comment = hadBan ? 'Fan hâm mộ: "Scandal làm hỏng hình ảnh, sự nghiệp trung bình." Hy vọng bạn học được bài học!' : 'Fan hâm mộ: "Một sự nghiệp đáng nhớ!" Chúc bạn hạnh phúc sau giải nghệ!';
+    } else if (careerScore > 100) {
+        comment = hadBan ? 'Fan hâm mộ: "Bạn là ví dụ xấu, sự nghiệp thất bại vì scandal."' : 'Fan hâm mộ: "Sự nghiệp ổn, nhưng có thể tốt hơn."';
+    } else if (careerScore > 50) {
+        comment = hadBan ? 'Fan hâm mộ: "Thật thất vọng, đồ vô dụng với scandal!"' : 'Fan hâm mộ: "Sự nghiệp bình thường, không nổi bật."';
+    } else {
+        comment = hadBan ? 'Fan hâm mộ: "Sự nghiệp thảm họa vì scandal, đừng quay lại!"' : 'Fan hâm mộ: "Thật thất vọng, đồ vô dụng!" Hy vọng bạn tìm được việc khác!';
+    }
+    summary += comment;
+
+    logEvent(summary, 'career');
+    showStats();
+}
+
+document.getElementById('next-year').onclick = () => {
+    if (isRetired) return;
+
+    age++;
+
+    if (banYearsLeft > 0) {
+        banYearsLeft--;
+        if (banYearsLeft === 0) {
+            logEvent('Hết thời gian cấm thi đấu/tù → bạn có thể trở lại thi đấu!', 'career');
+        } else {
+            logEvent(`Bạn vẫn đang bị cấm thi đấu/tù còn ${banYearsLeft} năm → không thể thi đấu hoặc ký hợp đồng!`, 'negative');
+            club = 'Cầu Thủ Tự Do';
+            salary = 0;
+            contractYearsLeft = 0;
+            let cost = expenses * 3;
+            balance -= cost;
+            logEvent('Thất nghiệp do bị cấm: không thi đấu, không lương, chi phí tăng gấp 3!', 'negative');
+            stats.push({
+                age: age-1,
+                club: 'Cầu Thủ Tự Do (bị cấm)',
+                matches: 0,
+                goals: 0, assists: 0, chances: 0, tackles: 0, blocks: 0, saves: 0,
+                yellow: 0, red: 0, trophies: 0,
+                ability: player.ability,
+                awards: [],
+                highlight: 'false'
+            });
+            expenses += 40000 + Math.floor(age * 8000);
+            fanSupport = Math.max(0, fanSupport - 5);
+            updateStatus();
+            return;
+        }
+    }
+
+    if (isAcademy(club) && banned && banYearsLeft === 0) {
+        logEvent('Học viện chấm dứt hợp đồng ngay lập tức do vi phạm nghiêm trọng!', 'negative');
+        club = 'Cầu Thủ Tự Do';
+        salary = 0;
+        contractYearsLeft = 0;
+    }
+
+    if (isAcademy(club)) {
+        if (age === 19) {
+            if (banned || banYearsLeft > 0) {
+                logEvent('CLB chủ quản từ chối ký hợp đồng do lịch sử vi phạm nghiêm trọng!', 'negative');
+                club = 'Cầu Thủ Tự Do';
+                salary = 0;
+                contractYearsLeft = 0;
+            } else {
+                const mainClub = academyToClub[club] || club.replace(' Academy', '').replace(' Youth', '').replace(' Castilla', '').replace(' Học viện PVF', '').replace(' JMG', '').replace(' La Masia', '').replace(' HAGL', '');
+                logEvent(`HERE WE GO: CLB chủ quản ${mainClub} ký hợp đồng 3 năm với bạn!`, 'career');
+                club = mainClub;
+                salary = 15000;
+                contractYearsLeft = 3;
+                fanSupport = 50 + Math.floor(Math.random() * 21) - 10;
+            }
+        }
+        if (age > 19) {
+            logEvent('Quá tuổi học viện → trở thành cầu thủ tự do!', 'career');
+            club = 'Cầu Thủ Tự Do';
+            salary = 0;
+            contractYearsLeft = 0;
+            fanSupport = Math.max(0, fanSupport - 10);
+        }
+    }
+
+    let income = 0;
+    let cost = expenses + (salary * 52 * 0.28);
+
+    if (contractYearsLeft === 0 && club !== 'Cầu Thủ Tự Do') {
+        logEvent('Hợp đồng hết hạn ngay mùa này → trở thành cầu thủ tự do!', 'career');
+        club = 'Cầu Thủ Tự Do';
+        salary = 0;
+        income = 0;
+        cost = expenses * 3;
+        balance -= cost;
+        logEvent('Thất nghiệp: không thi đấu, không lương, chi phí tăng gấp 3!', 'negative');
+        fanSupport = Math.max(0, fanSupport - 10);
+    } else {
+        income = salary * 52;
+        balance += income;
+        balance -= cost;
+        logEvent(`Thu nhập: +${formatEuro(income)} | Chi phí: -${formatEuro(cost)} | Còn lại: ${formatEuro(balance)}`, income > cost ? 'career' : 'negative');
+        if (contractYearsLeft > 0) contractYearsLeft--;
+    }
+
+    if (club !== 'Cầu Thủ Tự Do' && age >= 20) {
+        let ev = events[Math.floor(Math.random() * events.length)];
+        if (ev.type === 'career') {
+            ev.effect(player);
+            logEvent(ev.desc, ev.type);
+        }
+    }
+
+    if (clubToCountry[club] === player.nationality) {
+        player.ability += 2;
+        player.ability = Math.min(99, player.ability);
+        logEvent('Thi đấu tại quê hương, tăng ability nhẹ!', 'career');
+    }
+
+    let seasonStats = calculateSeasonStats();
+    checkAwards(seasonStats);
+    stats.push({age: age-1, club, ...seasonStats, highlight: ''});
+
+    let change = 0;
+    const isGK = player.position === 'GK';
+    if (age <= 18) {
+        change = Math.floor(Math.random() * 8) + 2;
+    } else if (age >= (isGK ? 25 : 26) && age <= (isGK ? 35 : 33)) {
+        change = Math.floor(Math.random() * 7) - 2;
+        if (tier1Clubs.includes(club)) change += 1;
+        let last = stats[stats.length-1];
+        if (last && last.matches > 25 && (last.goals + last.assists > 15 || last.saves > 60)) change += 1;
+        else if (last && last.matches < 15) change -= 1;
+    } else if (age >= (isGK ? 36 : 34) && age <= (isGK ? 38 : 35)) {
+        change = - (Math.floor(Math.random() * 3) + 1);
+        let last = stats[stats.length-1];
+        if (last && last.matches > 20 && (last.goals + last.assists > 10 || last.saves > 40)) change += 1;
+        else change -= 1;
+    } else if (age >= (isGK ? 39 : 36) && age <= (isGK ? 40 : 37)) {
+        change = - (Math.floor(Math.random() * 5) + 2);
+        let last = stats[stats.length-1];
+        if (last && last.matches > 15) change += 1;
+        else change -= 2;
+    } else if (age > (isGK ? 40 : 37)) {
+        change = - (Math.floor(Math.random() * 8) + 3);
+        let last = stats[stats.length-1];
+        if (last && last.matches > 10) change += 1;
+        else change -= 3;
+    } else {
+        change = Math.floor(Math.random() * 7) - 3;
+    }
+    if (age > 36) change = Math.floor(change * 2.5);
+    player.ability += change;
+    player.ability = Math.min(99, Math.max(20, player.ability));
+
+    if (player.ability >= 95 && Math.random() > 0.01) {
+        player.ability = Math.min(94, player.ability);
+    }
+
+    if (balance < 0) {
+        let debtLevel = Math.abs(balance);
+        let penalty = Math.min(20, Math.floor(debtLevel / 5000000));
+        player.ability -= penalty;
+        logEvent(`Áp lực tài chính (nợ ${formatEuro(debtLevel)}) → Ability giảm ${penalty} điểm!`, 'negative');
+        player.ability = Math.max(20, player.ability);
+    }
+
+    if (Math.random() < 0.08 && traits.length < 3) addRandomTrait();
+
+    if (Math.random() < 0.6) showFateChoice();
+
+    if (Math.random() < 0.12 && club !== 'Cầu Thủ Tự Do' && !isAcademy(club)) {
+        showCoachRequest('role');
+    } else if (Math.random() < 0.08 && club !== 'Cầu Thủ Tự Do' && !isAcademy(club) && player.position !== 'GK') {
+        showCoachRequest('position');
+    }
+
+    if (player.ability > 60 && !banned && banYearsLeft === 0) showOffers();
+
+    expenses += 40000 + Math.floor(age * 8000);
+
+    if (Math.random() < 0.1) {
+        let playerName = famousPlayers[Math.floor(Math.random() * famousPlayers.length)];
+        let quote = interviewQuotes[Math.floor(Math.random() * interviewQuotes.length)];
+        logEvent(`Phỏng vấn ${playerName}: "${quote}"`, 'life');
+    }
+
+    // Theo dõi năm ở CLB và danh hiệu
+    if (club !== 'Cầu Thủ Tự Do' && contractYearsLeft > 0 && !isAcademy(club)) {
+        clubYears[club] = (clubYears[club] || 0) + 1;
+        clubTrophies[club] = (clubTrophies[club] || 0) + seasonStats.trophies;
+
+        if (clubYears[club] >= 10 && !legends.has(club)) {
+            legends.add(club);
+            const reasons = [
+                `Bạn đã trở thành huyền thoại của ${club} nhờ những đóng góp to lớn cho đội bóng!`,
+                `Bạn đã trở thành huyền thoại của ${club} với những thành tích xuất sắc và bước vào Hall of Fame!`,
+                `Bạn đã trở thành huyền thoại của ${club} vì xứng đáng với những gì đã cống hiến!`,
+                `Bạn đã trở thành huyền thoại của ${club} như một biểu tượng của câu lạc bộ!`
+            ];
+            const reason = reasons[Math.floor(Math.random() * reasons.length)];
+            showLegendPopup("Huyền Thoại!", reason);
+            logEvent(reason, 'legend');
+        }
+
+        // Treo áo khi đạt 15 năm và đã là huyền thoại
+        if (clubYears[club] == 15 && legends.has(club) && !retiredJerseys.has(club)) {
+            retiredJerseys.add(club);
+            const reason = `Để vinh danh sự nghiệp huyền thoại, ${club} quyết định treo vĩnh viễn số áo ${player.number}!`;
+            showRetireJerseyPopup("Vinh Danh Treo Áo!", reason);
+            logEvent(reason, 'legend');
+            // Highlight đỏ cho mùa này (mùa đạt mốc 15 năm)
+            stats[stats.length - 1].highlight = 'red';
+        }
+    }
+
+    // Kiểm tra streak phong độ đỉnh cao
+    if (club !== previousClub) currentStreak = 0;
+    if (club !== 'Cầu Thủ Tự Do' && isPeakPerformance(seasonStats)) {
+        currentStreak++;
+        if (currentStreak >= 5 && !legends.has(club)) {
+            const recentStats = stats.slice(-5).filter(s => s.club === club);
+            const totalTrophiesInStreak = recentStats.reduce((sum, s) => sum + s.trophies, 0);
+            const totalAwardsInStreak = recentStats.reduce((sum, s) => sum + s.awards.length, 0);
+            let threshold = tier1Clubs.includes(club) ? 5 : tier2Clubs.includes(club) ? 3 : 2;
+            if (totalTrophiesInStreak >= threshold && totalAwardsInStreak > 0) {
+                legends.add(club);
+                const reasons = [
+                    `Bạn đã trở thành huyền thoại của ${club} nhờ những đóng góp to lớn cho đội bóng!`,
+                    `Bạn đã trở thành huyền thoại của ${club} với những thành tích xuất sắc và bước vào Hall of Fame!`,
+                    `Bạn đã trở thành huyền thoại của ${club} vì xứng đáng với những gì đã cống hiến!`,
+                    `Bạn đã trở thành huyền thoại của ${club} như một biểu tượng của câu lạc bộ!`
+                ];
+                const reason = reasons[Math.floor(Math.random() * reasons.length)];
+                showLegendPopup("Huyền Thoại!", reason);
+                logEvent(reason, 'legend');
+            }
+        }
+        fanSupport = Math.min(100, fanSupport + Math.floor(Math.random() * 6) + 5);
+    } else {
+        currentStreak = 0;
+        fanSupport = Math.max(0, fanSupport - Math.floor(Math.random() * 6) + 1);
+    }
+    previousClub = club;
+
+    if (fanSupport > 80) player.ability = Math.min(99, player.ability + 1);
+    else if (fanSupport < 20) player.ability = Math.max(20, player.ability - 1);
+
+    updateStatus();
+};
+
+function isPeakPerformance(s) {
+    if (s.matches < 20) return false;
+    let score = 0;
+    switch (player.position) {
+        case 'ST': score = (s.goals * 1.5 + s.assists * 1 + s.chances * 0.5) / s.matches; return score >= 1.0;
+        case 'LW': case 'RW': score = (s.goals * 1.2 + s.assists * 1.2 + s.chances * 0.6) / s.matches; return score >= 0.9;
+        case 'CAM': score = (s.assists * 1.5 + s.goals * 1 + s.chances * 0.8) / s.matches; return score >= 1.0;
+        case 'CM': score = (s.assists * 1 + s.tackles * 0.8 + s.chances * 0.5 + s.goals * 0.5) / s.matches; return score >= 0.8;
+        case 'CDM': score = (s.tackles * 1.5 + s.blocks * 1 + s.assists * 0.5) / s.matches; return score >= 1.2;
+        case 'CB': score = (s.blocks * 1.5 + s.tackles * 1.2) / s.matches; return score >= 1.0;
+        case 'LB': case 'RB': score = (s.tackles * 1 + s.assists * 0.8 + s.blocks * 0.5) / s.matches; return score >= 0.9;
+        case 'GK': score = (s.saves * 1 + s.blocks * 0.5) / s.matches; return score >= 3.0;
+    }
+    return false;
+}
+
+function calculateSeasonStats() {
+    const pos = player.position;
+
+    let maxClubMatches;
+    if (vietnamClubs.includes(club)) {
+        maxClubMatches = 28 + Math.floor(Math.random() * 8);
+    } else if (tier1Clubs.includes(club)) {
+        maxClubMatches = 50 + Math.floor(Math.random() * 11);
+    } else if (tier2Clubs.includes(club)) {
+        maxClubMatches = 45 + Math.floor(Math.random() * 11);
+    } else if (tier3Clubs.includes(club)) {
+        maxClubMatches = 38 + Math.floor(Math.random() * 11);
+    } else {
+        maxClubMatches = 38 + Math.floor(Math.random() * 11);
+    }
+
+    const expectedAbility = tier1Clubs.includes(club) ? 85 : tier2Clubs.includes(club) ? 75 : tier3Clubs.includes(club) ? 65 : 65;
+    let abilityGap = player.ability - expectedAbility;
+
+    let playFactor = 0.3;
+    if (pos === 'GK') {
+        if (abilityGap >= 0) {
+            playFactor = 0.9 + Math.random() * 0.1;
+        } else {
+            playFactor = Math.random() * 0.1;
+        }
+    } else {
+        if (abilityGap >= 0) {
+            playFactor = 0.8 + (abilityGap / 20) * 0.2;
+        } else {
+            playFactor = 0.3 + (player.ability / expectedAbility) * 0.5;
+        }
+    }
+
+    if (traits.some(t => t.includes('Dễ Chấn Thương'))) {
+        playFactor *= 0.6;
+    }
+
+    let matches = (club === 'Cầu Thủ Tự Do' || banYearsLeft > 0 || isAcademy(club)) ? 0 : Math.floor(maxClubMatches * playFactor);
+
+    let goals = 0, assists = 0, chances = 0, tackles = 0, blocks = 0, saves = 0;
+
+    if (matches > 0) {
+        let baseGoals   = Math.floor(Math.random() * 0.12 * matches);
+        let baseAssists = Math.floor(Math.random() * 0.15 * matches);
+        let baseChances = Math.floor(Math.random() * 0.40 * matches);
+        let baseTackles = Math.floor(Math.random() * 0.35 * matches);
+        let baseBlocks  = Math.floor(Math.random() * 0.25 * matches);
+
+        switch (pos) {
+            case 'GK':
+                saves = 0;
+                for (let i = 0; i < matches; i++) {
+                    let savePerMatch = Math.floor(Math.random() * 7);
+                    if (Math.random() < 0.01) savePerMatch += Math.floor(Math.random() * 5) + 1;
+                    saves += savePerMatch;
+                }
+                goals   = Math.random() < 0.01 ? 1 : 0;
+                assists = Math.random() < 0.02 ? 1 : 0;
+                break;
+
+            case 'CB':
+                blocks  = Math.floor(Math.random() * 0.50 * matches) + 7;
+                tackles = Math.floor(Math.random() * 0.40 * matches) + 6;
+                goals   = baseGoals + Math.floor(Math.random() * 0.06 * matches);
+                assists = baseAssists + Math.floor(Math.random() * 0.10 * matches);
+                chances = baseChances + Math.floor(Math.random() * 0.20 * matches);
+                break;
+
+            case 'LB': case 'RB':
+                tackles = Math.floor(Math.random() * 0.60 * matches) + 10;
+                blocks  = Math.floor(Math.random() * 0.40 * matches) + 6;
+                assists = baseAssists + Math.floor(Math.random() * 0.25 * matches);
+                goals   = baseGoals + Math.floor(Math.random() * 0.12 * matches);
+                chances = baseChances + Math.floor(Math.random() * 0.35 * matches);
+                break;
+
+            case 'CDM':
+                tackles = Math.floor(Math.random() * 0.80 * matches) + 12;
+                blocks  = Math.floor(Math.random() * 0.50 * matches) + 8;
+                assists = baseAssists + Math.floor(Math.random() * 0.30 * matches);
+                goals   = baseGoals + Math.floor(Math.random() * 0.10 * matches);
+                chances = baseChances + Math.floor(Math.random() * 0.40 * matches);
+                break;
+
+            case 'CM':
+                assists = baseAssists + Math.floor(Math.random() * 0.45 * matches);
+                chances = baseChances + Math.floor(Math.random() * 0.50 * matches);
+                goals   = baseGoals + Math.floor(Math.random() * 0.18 * matches);
+                tackles = Math.floor(Math.random() * 0.50 * matches);
+                break;
+
+            case 'CAM':
+                assists = baseAssists + Math.floor(Math.random() * 0.55 * matches);
+                goals   = baseGoals + Math.floor(Math.random() * 0.35 * matches);
+                chances = baseChances + Math.floor(Math.random() * 0.70 * matches);
+                tackles = Math.floor(Math.random() * 0.25 * matches);
+                break;
+
+            case 'LW': case 'RW': case 'ST':
+                tackles = baseTackles + Math.floor(Math.random() * 0.15 * matches);
+                blocks  = baseBlocks + Math.floor(Math.random() * 0.10 * matches);
+                if (pos === 'ST') {
+                    goals   = baseGoals + Math.floor(Math.random() * 0.60 * matches);
+                    chances = baseChances + Math.floor(Math.random() * 0.75 * matches);
+                    assists = baseAssists + Math.floor(Math.random() * 0.22 * matches);
+                } else {
+                    goals   = baseGoals + Math.floor(Math.random() * 0.45 * matches);
+                    assists = baseAssists + Math.floor(Math.random() * 0.40 * matches);
+                    chances = baseChances + Math.floor(Math.random() * 0.65 * matches);
+                }
+                break;
+        }
+
+        const bonuses = roleBonuses[pos]?.[player.role] || {};
+        goals   *= (bonuses.goals   || 1);
+        assists *= (bonuses.assists || 1);
+        chances *= (bonuses.chances || 1);
+        tackles *= (bonuses.tackles || 1);
+        blocks  *= (bonuses.blocks  || 1);
+        saves   *= (bonuses.saves   || 1);
+    }
+
+    goals   = Math.max(0, Math.floor(goals));
+    assists = Math.max(0, Math.floor(assists));
+    chances = Math.max(0, Math.floor(chances));
+    tackles = Math.max(0, Math.floor(tackles));
+    blocks  = Math.max(0, Math.floor(blocks));
+    saves   = Math.max(0, Math.floor(saves));
+
+    const bonuses = roleBonuses[pos]?.[player.role] || {};
+    let yellow = matches > 0 ? Math.floor(Math.random() * 0.16 * (bonuses.yellow || 1) * matches) : 0;
+    let red    = matches > 0 && Math.random() < 0.20 * (bonuses.red || 1) ? 1 : 0;
+
+    let trophies = 0;
+    if (!isAcademy(club) && club !== 'Cầu Thủ Tự Do') {
+        let baseChance = player.ability / 100;
+        if (tier1Clubs.includes(club)) {
+            baseChance *= 0.8;
+            if (Math.random() < baseChance) trophies++;
+            if (Math.random() < baseChance * 0.6) trophies++;
+            if (Math.random() < baseChance * 0.3) trophies++;
+            if (Math.random() < baseChance * 0.1) trophies++;
+            if (Math.random() < baseChance * 0.05) trophies++;
+            if (Math.random() < baseChance * 0.02) trophies++;
+        } else if (tier2Clubs.includes(club)) {
+            baseChance *= 0.5;
+            if (Math.random() < baseChance) trophies++;
+            if (Math.random() < baseChance * 0.3) trophies++;
+            if (Math.random() < baseChance * 0.1) trophies++;
+            if (Math.random() < baseChance * 0.02) trophies++;
+        } else {
+            baseChance *= 0.3;
+            if (Math.random() < baseChance) trophies++;
+            if (Math.random() < baseChance * 0.02) trophies++;
+        }
+    }
+
+    return {matches, goals, assists, chances, tackles, blocks, saves, yellow, red, trophies, ability: player.ability, awards: [], maxClubMatches};
+}
+
+function checkAwards(s) {
+    if (s.matches === 0) return;
+
+    const playedRatio = s.matches / s.maxClubMatches;
+    if (playedRatio < 0.7) return;
+
+    let score = 0;
+    switch (player.position) {
+        case 'ST': score = (s.goals * 1.6 + s.assists * 1 + s.chances * 0.5) / s.matches; break;
+        case 'LW': case 'RW': score = (s.goals * 1.3 + s.assists * 1.2 + s.chances * 0.6) / s.matches; break;
+        case 'CAM': score = (s.assists * 1.5 + s.goals * 1 + s.chances * 0.8) / s.matches; break;
+        case 'CM': score = (s.assists * 1 + s.tackles * 0.8 + s.chances * 0.5 + s.goals * 0.5) / s.matches; break;
+        case 'CDM': score = (s.tackles * 1.5 + s.blocks * 1 + s.assists * 0.5) / s.matches; break;
+        case 'CB': score = (s.blocks * 1.5 + s.tackles * 1.2) / s.matches; break;
+        case 'LB': case 'RB': score = (s.tackles * 1 + s.assists * 1 + s.blocks * 0.5) / s.matches; break;
+        case 'GK': score = (s.saves * 1 + s.blocks * 0.5) / s.matches; break;
+    }
+
+    let awards = [];
+    let wonBallonDor = false;
+    let wonFIFATheBest = false;
+
+    if (age <= 21 && player.ability >= 85 && score >= 0.8 && Math.random() < 0.36 && !achievedAwards.has('Golden Boy')) {
+        awards.push('Golden Boy');
+        achievedAwards.add('Golden Boy');
+    }
+
+    if (player.ability >= 94 && score >= 1.2 && s.trophies >= 1 && Math.random() < 0.36) {
+        awards.push('Quả Bóng Vàng');
+        wonBallonDor = true;
+    }
+
+    if (player.ability >= 94 && score >= 1.2 && s.trophies >= 1 && Math.random() < 0.36) {
+        awards.push('FIFA The Best');
+        wonFIFATheBest = true;
+    }
+
+    if (wonBallonDor || wonFIFATheBest) {
+        if (!awards.includes('Đội hình tiêu biểu của FIFA')) awards.push('Đội hình tiêu biểu của FIFA');
+    }
+
+    if (player.position === 'GK' && player.ability >= 94 && score >= 3.0 && Math.random() < 0.36) {
+        awards.push('Găng Tay Vàng');
+    }
+
+    if (player.ability >= 94 && score >= 1.0 && s.trophies >= 1 && Math.random() < 0.36 && !(wonBallonDor || wonFIFATheBest)) {
+        awards.push('Đội hình tiêu biểu của FIFA');
+    }
+
+    if (s.goals >= 36 && Math.random() < 0.36) {
+        awards.push('Chiếc Giày Vàng');
+    }
+
+    if (player.position !== 'GK' && Math.random() < 0.005) {
+    awards.push('Giải Puskas');
+    }
+
+    awards.forEach(aw => {
+        let message = aw === 'Đội hình tiêu biểu của FIFA' ? `Bạn đã góp mặt trong ${aw} ở tuổi ${age}!` : `Bạn đã giành ${aw} ở tuổi ${age}!`;
+        showAwardPopup("Chúc mừng!", message);
+        logEvent(message, 'award');
+    });
+
+    s.awards = awards;
+    if (awards.length > 0) s.highlight = 'gold';
+}
+
+function showOffers() {
+    const div = document.getElementById('offers');
+    div.innerHTML = '<h2>Đề nghị chuyển nhượng</h2>';
+    const recent = stats.slice(-3);
+    const avgAbility = recent.length ? recent.reduce((sum,s)=>sum+s.ability,0)/recent.length : player.ability;
+
+    let count = Math.floor(avgAbility / 20) + (club==='Cầu Thủ Tự Do'?3:0);
+    if (age > 33) count = Math.max(0, count-2);
+    count = Math.min(count, 5);
+
+    let availableClubs = [...tier1Clubs, ...tier2Clubs, ...tier3Clubs];
+    if (player.nationality === 'Việt Nam') availableClubs = [...availableClubs, ...vietnamClubs];
+
+    if (club !== 'Cầu Thủ Tự Do' && !isAcademy(club) && Math.random() < 0.7) {
+        let yrs = Math.floor(Math.random()*3) + 1;
+        let performanceFactor = 1;
+        if (recent.length > 0) {
+            let avgScore = recent.reduce((sum, s) => sum + (s.goals + s.assists + s.trophies * 2 + (s.saves || 0)), 0) / recent.length;
+            performanceFactor = 1 + (avgScore - 10) / 20;
+            performanceFactor = Math.max(0.8, Math.min(1.5, performanceFactor));
+        }
+        let s = salary * performanceFactor;
+        if (clubToCountry[club] === player.nationality) s *= 1.2;
+        s = Math.floor(s);
+        let btn = document.createElement('button');
+        btn.textContent = `Ký tiếp với ${club} – ${formatEuro(s)}/tuần – ${yrs} năm`;
+        btn.onclick = () => {
+            contractYearsLeft = yrs;
+            salary = s;
+            logEvent(`HERE WE GO: Ký tiếp hợp đồng với ${club} – ${yrs} năm`, 'career');
+            div.innerHTML = '<p style="color:#28a745;font-weight:bold;">ĐÃ KÝ TIẾP!</p>';
+            updateStatus();
+        };
+        div.appendChild(btn);
+    }
+
+    for (let i = 0; i < count; i++) {
+        let c = availableClubs[Math.floor(Math.random()*availableClubs.length)];
+        let s = avgAbility * 700 + Math.random()*50000;
+        if (tier1Clubs.includes(c)) s *= 1.8;
+        else if (tier2Clubs.includes(c)) s *= 1.3;
+        else if (vietnamClubs.includes(c)) s *= 0.25;
+        if (age > 32) s *= 0.6;
+        if (clubToCountry[c] === player.nationality) s *= 1.2;
+        s = Math.floor(s);
+        let yrs = age < 25 ? Math.floor(Math.random()*4)+3 : Math.floor(Math.random()*3)+1;
+        let btn = document.createElement('button');
+        btn.textContent = `${c} – ${formatEuro(s)}/tuần – ${yrs} năm`;
+        btn.onclick = () => {
+            let oldClub = club;
+            club = c;
+            salary = s;
+            contractYearsLeft = yrs;
+            logEvent(`HERE WE GO: Ký hợp đồng với ${c} – ${formatEuro(s)}/tuần – ${yrs} năm`, 'career');
+            div.innerHTML = '<p style="color:#28a745;font-weight:bold;">ĐÃ KÝ HỢP ĐỒNG!</p>';
+            if (club !== oldClub) fanSupport = 50 + Math.floor(Math.random() * 21) - 10;
+            updateStatus();
+        };
+        div.appendChild(btn);
+    }
+    if (count === 0) div.innerHTML += '<p>Không có đề nghị nào năm nay...</p>';
+}
+
+function showFateChoice() {
+    let ch = fateChoices[Math.floor(Math.random()*fateChoices.length)];
+    document.getElementById('fate-desc').textContent = ch.desc;
+    document.getElementById('fate-yes').onclick = () => {
+        let success = ch.risk !== undefined ? Math.random() > ch.risk : true;
+        if (success) {
+            if (ch.reward !== undefined) {
+                if (Math.abs(ch.reward) < 50) player.ability += ch.reward;
+                else balance += ch.reward;
+                logEvent(`Bạn đã ${ch.desc} → nhận được ${ch.reward > 50 ? formatEuro(ch.reward) : '+' + ch.reward + ' ability'}`, 'career');
+            } else if (ch.penalty !== undefined && ch.type === 'negative') {
+                balance += ch.penalty;
+                let delta = Math.floor(Math.random() * 2);
+                player.ability += delta;
+                logEvent(`Bạn đã ${ch.desc} → mất ${formatEuro(Math.abs(ch.penalty))} nhưng ability tăng nhẹ +${delta}`, 'life');
+            }
+        } else {
+            if (Math.abs(ch.penalty) < 50) player.ability += ch.penalty;
+            else balance += ch.penalty;
+            logEvent(`Bạn đã ${ch.desc} → mất ${Math.abs(ch.penalty) > 50 ? formatEuro(Math.abs(ch.penalty)) : ch.penalty + ' ability'}`, 'negative');
+            if (ch.severe && Math.random() < 0.75) {
+                banned = true;
+                banYearsLeft = Math.floor(Math.random()*5) + 4;
+                logEvent(`Bạn bị cấm thi đấu ${banYearsLeft} năm hoặc đi tù vì hành vi vi phạm nghiêm trọng!`, 'negative');
+                club = 'Cầu Thủ Tự Do';
+                salary = 0;
+                contractYearsLeft = 0;
+                document.getElementById('offers').innerHTML = '';
+            }
+        }
+        document.getElementById('fate-choice').style.display = 'none';
+        updateStatus();
+    };
+    document.getElementById('fate-no').onclick = () => {
+        let delta = Math.floor(Math.random() * 3) - 1;
+        player.ability += delta;
+        player.ability = Math.min(99, Math.max(20, player.ability));
+        let cls = delta > 0 ? 'career' : delta < 0 ? 'negative' : 'life';
+        logEvent(`Mọi chuyện đã không xảy ra, và thực lòng mà nói thì..., ability thay đổi ${delta > 0 ? '+' + delta : delta}.`, cls);
+        document.getElementById('fate-choice').style.display = 'none';
+        updateStatus();
+    };
+    document.getElementById('fate-choice').style.display = 'block';
+}
+
+function showCoachRequest(type) {
+    let desc = '';
+    let newValue = '';
+    if (type === 'role') {
+        const roles = roleOptions[player.position];
+        newValue = roles[Math.floor(Math.random() * roles.length)];
+        while (newValue === player.role) newValue = roles[Math.floor(Math.random() * roles.length)];
+        desc = `HLV yêu cầu bạn đổi vai trò sang **${newValue}**. Bạn có đồng ý không?`;
+    } else {
+        const positions = ['CB','LB','RB','CDM','CM','CAM','LW','RW','ST'];
+        newValue = positions[Math.floor(Math.random() * positions.length)];
+        while (newValue === player.position) newValue = positions[Math.floor(Math.random() * positions.length)];
+        const newRole = roleOptions[newValue][Math.floor(Math.random() * roleOptions[newValue].length)];
+        desc = `HLV yêu cầu bạn chuyển sang vị trí **${newValue}** với vai trò **${newRole}**. Bạn có đồng ý không?`;
+    }
+
+    document.getElementById('coach-desc').textContent = desc;
+    document.getElementById('coach-yes').onclick = () => {
+        let delta = Math.floor(Math.random() * 4);
+        player.ability += delta;
+        player.ability = Math.min(99, Math.max(20, player.ability));
+        if (type === 'role') {
+            player.role = newValue;
+            logEvent(`Bạn đồng ý đổi vai trò sang ${newValue} → ability +${delta}`, 'career');
+        } else {
+            player.position = newValue;
+            player.role = roleOptions[newValue][Math.floor(Math.random() * roleOptions[newValue].length)];
+            logEvent(`Bạn đồng ý chuyển vị trí sang ${newValue} (${player.role}) → ability +${delta}`, 'career');
+        }
+        document.getElementById('coach-choice').style.display = 'none';
+        updateStatus();
+    };
+    document.getElementById('coach-no').onclick = () => {
+        let delta = -Math.floor(Math.random() * 4);
+        player.ability += delta;
+        player.ability = Math.min(99, Math.max(20, player.ability));
+        logEvent(`Bạn từ chối yêu cầu của HLV → ability ${delta}`, 'negative');
+        document.getElementById('coach-choice').style.display = 'none';
+        updateStatus();
+    };
+    document.getElementById('coach-choice').style.display = 'block';
+}
+
+function addRandomTrait() {
+    if (traits.length >= 3) return;
+    const list = ['Tốc Độ Siêu Hạng', 'Bền Bỉ Như Ngựa', 'Lãnh Đạo Thiên Tài', 'Kỹ Năng Ma Thuật', 'Tâm Lý Băng Thép', 'Sức Mạnh Phi Thường', 'Trực Giác Săn Bàn', 'Phòng Thủ Bê Tông', 'Sáng Tạo Vô Hạn', 'Nhạy Bén Chiến Thuật'];
+    let t = list[Math.floor(Math.random()*list.length)];
+    traits.push(t);
+    player.ability += 6;
+    logEvent(`Phát hiện nội tại ẩn: ${t}`, 'career');
+}
+
+function showStats() {
+    const tbody = document.querySelector('#stats-table tbody');
+    tbody.innerHTML = '';
+    let total = {matches:0, goals:0, assists:0, chances:0, tackles:0, blocks:0, saves:0, yellow:0, red:0, trophies:0};
+    let weightedAbilitySum = 0;
+    let weightedCount = 0;
+
+    stats.forEach(s => {
+        const tr = document.createElement('tr');
+
+        if (s.highlight === 'red') {
+            tr.classList.add('highlight-red');
+        } else if (s.awards?.length > 0) {
+            tr.classList.add('highlight-gold');
+        } else if (legends.has(s.club)) {
+            tr.classList.add('highlight-purple');
+        }
+
+        tr.innerHTML = `
+            <td>${s.age}</td>
+            <td>${s.club}</td>
+            <td>${s.matches}</td>
+            <td>${s.goals}</td>
+            <td>${s.assists}</td>
+            <td>${s.chances}</td>
+            <td>${s.tackles}</td>
+            <td>${s.saves !== undefined ? s.saves : '-'}</td>
+            <td>${s.yellow}</td>
+            <td>${s.red}</td>
+            <td>${s.trophies}</td>
+            <td>${s.ability.toFixed(0)}</td>
+            <td>${s.awards && s.awards.length > 0 ? s.awards.join(', ') : '-'}</td>`;
+        tbody.appendChild(tr);
+
+        total.matches += s.matches || 0;
+        total.goals   += s.goals   || 0;
+        total.assists += s.assists || 0;
+        total.chances += s.chances || 0;
+        total.tackles += s.tackles || 0;
+        total.blocks  += s.blocks  || 0;
+        total.saves   += s.saves   || 0;
+        total.yellow  += s.yellow  || 0;
+        total.red     += s.red     || 0;
+        total.trophies+= s.trophies|| 0;
+
+        let weight = 0;
+        if (s.age >= 27 && s.age <= 31) weight = 0.75;
+        else if ((s.age >= 20 && s.age <= 26) || (s.age >= 32 && s.age <= 35)) weight = 0.2;
+        else weight = 0.05;
+        weightedAbilitySum += s.ability * weight;
+        weightedCount += weight;
+    });
+
+    const avgAbility = weightedCount > 0 ? Math.round(weightedAbilitySum / weightedCount) : '-';
+    const summaryRow = document.createElement('tr');
+    summaryRow.style.fontWeight = 'bold';
+    summaryRow.style.background = '#e9ecef';
+    summaryRow.innerHTML = `
+        <td>TỔNG</td><td>-</td><td>${total.matches}</td><td>${total.goals}</td><td>${total.assists}</td><td>${total.chances}</td>
+        <td>${total.tackles}</td><td>${total.saves}</td><td>${total.yellow}</td><td>${total.red}</td><td>${total.trophies}</td>
+        <td>${avgAbility}</td><td>-</td>`;
+    tbody.appendChild(summaryRow);
+
+    document.getElementById('stats-modal').style.display = 'block';
+}
+
+function isAcademy(c) {
+    return c.includes('Academy') || c.includes('Youth') || c.includes('Castilla') || 
+           c.includes('JMG') || c.includes('Học viện PVF') || c.includes('HAGL') || 
+           c.includes('La Masia');
+}
+
+const roleOptions = {
+    GK: ['Goalkeeper', 'Sweeper Keeper'],
+    CB: ['Central Defender / No-Nonsense Centre-back', 'Ball Playing Defender', 'Stopper', 'Cover Defender', 'Libero'],
+    LB: ['Full-back (Defend)', 'Wing-back', 'Complete Wing-back', 'Inverted Wing-back / Inverted Full-back', 'No-Nonsense Full-back'],
+    RB: ['Full-back (Defend)', 'Wing-back', 'Complete Wing-back', 'Inverted Wing-back / Inverted Full-back', 'No-Nonsense Full-back'],
+    CDM: ['Defensive Midfielder / Anchor', 'Ball Winning Midfielder', 'Deep Lying Playmaker (Defend)', 'Half Back', 'Regista'],
+    CM: ['Central Midfielder (Balanced)', 'Box-to-Box Midfielder', 'Ball Winning Midfielder (Support)', 'Deep Lying Playmaker (Support)', 'Carrilero', 'Mezzala'],
+    CAM: ['Advanced Playmaker', 'Attacking Midfielder', 'Trequartista', 'Enganche', 'Shadow Striker'],
+    LW: ['Winger', 'Inverted Winger', 'Inside Forward', 'Wide Playmaker', 'Defensive Winger'],
+    RW: ['Winger', 'Inverted Winger', 'Inside Forward', 'Wide Playmaker', 'Defensive Winger'],
+    ST: ['Advanced Forward', 'Poacher', 'Complete Forward', 'Target Forward / Target Man', 'False 9', 'Pressing Forward', 'Deep Lying Forward']
+};
+
+document.getElementById('position').addEventListener('change', () => {
+    const pos = document.getElementById('position').value;
+    const roleSelect = document.getElementById('role');
+    roleSelect.innerHTML = '';
+    roleOptions[pos].forEach(r => {
+        const opt = document.createElement('option');
+        opt.value = r;
+        opt.textContent = r;
+        roleSelect.appendChild(opt);
+    });
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+    const pos = document.getElementById('position').value;
+    const roleSelect = document.getElementById('role');
+    roleOptions[pos].forEach(r => {
+        const opt = document.createElement('option');
+        opt.value = r;
+        opt.textContent = r;
+        roleSelect.appendChild(opt);
+    });
+});
+</script>
+</body>
+</html>
